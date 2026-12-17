@@ -1,0 +1,17 @@
+UTC 2026-12-17T11:44:27.549729+00:00
+argv ["python", "systems.py"]
+REJECT third incidence
+REJECT repeated pair
+REJECT two-point cover
+REJECT no universal point
+REJECT false optimal move
+ordinary alpha 6 {'time': 43, 'optimal': [[4, 4]], 'beta': {4: 5}, 'matchings': 8}
+Fano alpha 4 {'time': 31, 'optimal': [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6]], 'beta': {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3}, 'matchings': 42}
+affine alpha 4 {'time': 41, 'optimal': [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8]], 'beta': {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 8: 4}, 'matchings': 72}
+uneven alpha 6 {'time': 45, 'optimal': [[0, 0]], 'beta': {0: 6}, 'matchings': 8}
+unequal alpha 8 {'time': 63, 'optimal': [[0, 0]], 'beta': {0: 7, 1: 8}, 'matchings': 0}
+order 7 labelled 35 no two-point cover 14 matching checks 300 times {31: 2, 33: 12}
+order 9 labelled 8177 no two-point cover 7840 matching checks 97024 times {41: 8, 43: 3768, 45: 4064}
+subcubic graphs 842 matching checks 11542
+PASS finite-set checks
+exit=0 wall=11.875s

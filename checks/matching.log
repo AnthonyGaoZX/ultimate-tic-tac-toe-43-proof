@@ -1,0 +1,13 @@
+UTC 2026-12-17T11:44:25.371831+00:00
+argv ["python", "matching.py"]
+REJECT absent edge
+REJECT reused vertex
+REJECT invalid cut
+REJECT no matching equality
+REJECT non-simple graph
+REJECT no matching equality
+all labelled simple graphs on 0 to 6 vertices 33868
+random brute-force checks 400
+certified graphs through 150 vertices 30
+PASS matching
+exit=0 wall=2.031s

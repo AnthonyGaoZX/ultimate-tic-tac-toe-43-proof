@@ -1,0 +1,21 @@
+name = "ut3kernel"
+version = "1.0.0"
+defaultTargets = ["Kernel43"]
+
+[[lean_lib]]
+name = "UT3"
+
+[[lean_lib]]
+name = "Kernel43"
+
+[[lean_lib]]
+name = "KernelPath"
+
+[[lean_lib]]
+name = "VisitControl"
+
+[[lean_lib]]
+name = "Triples"
+
+[[lean_lib]]
+name = "Agreement"

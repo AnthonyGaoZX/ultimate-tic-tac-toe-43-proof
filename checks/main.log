@@ -1,0 +1,193 @@
+UTC 2026-12-17T09:59:38.454954+00:00
+argv ["python", "replay_kernel.py", "--save", "tmp/main.jsonl.gz"]
+fresh work directory
+fresh project 39 files, normalized source manifest 353f80e645a8155d4f6469e281a066190bba2386603e12c04a8060cb548acc48
+$ lake env lean --version
+info: ut3kernel: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+exit 0 seconds 0.234
+$ lake build Kernel43
+✔ [4/74] Built UT3.Game (918ms)
+✔ [6/74] Built UT3.Tile (7.9s)
+✔ [8/74] Built UT3.Cost (1.0s)
+✔ [10/74] Built UT3.Bound (1.1s)
+✔ [12/74] Built UT3.Plain (764ms)
+✔ [14/74] Built UT3.Strategy (737ms)
+✔ [16/74] Built UT3.History (771ms)
+✔ [18/74] Built UT3.Kernel.Count (781ms)
+✔ [20/74] Built UT3.Kernel.Route (931ms)
+✔ [22/74] Built UT3.Kernel.Bridge (808ms)
+✔ [23/74] Built UT3.Kernel.Spread (961ms)
+✔ [26/74] Built UT3.Kernel.Lock (1.1s)
+✔ [28/74] Built UT3.Kernel.Geometry (1.9s)
+✔ [30/74] Built UT3.Kernel.Seven (1.2s)
+✔ [32/74] Built UT3.Kernel.Core (894ms)
+✔ [34/74] Built UT3.Kernel.Last (1.2s)
+✔ [36/74] Built UT3.Kernel.Arena (787ms)
+✔ [38/74] Built UT3.Kernel.Pivot (863ms)
+✔ [40/74] Built UT3.Kernel.Wheel (997ms)
+✔ [42/74] Built UT3.Kernel.Twin (1.3s)
+✔ [44/74] Built UT3.Kernel.Middle (1.1s)
+✔ [46/74] Built UT3.Kernel.Loop (1.1s)
+✔ [48/74] Built UT3.Kernel.Deviation (1.4s)
+✔ [50/74] Built UT3.Kernel.Opening (947ms)
+ℹ [52/74] Built UT3.Kernel.Start (1000ms)
+info: UT3/Kernel/Start.lean:324:0: 'UT3.Kernel.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [54/74] Built UT3.Kernel.Attack (1.7s)
+✔ [56/74] Built UT3.Kernel.Finale (724ms)
+✔ [58/74] Built UT3.Kernel.Special (813ms)
+✔ [60/74] Built UT3.Kernel.Launch (850ms)
+ℹ [62/74] Built UT3.Kernel.Full (593ms)
+info: UT3/Kernel/Full.lean:27:0: 'UT3.Kernel.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UT3/Kernel/Full.lean:28:0: 'UT3.Kernel.exact43' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UT3/Kernel/Full.lean:29:0: 'UT3.Kernel.plain43' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UT3/Kernel/Full.lean:30:0: 'UT3.Kernel.sharp43' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [64/74] Built UT3.Kernel.Charges (1.1s)
+✔ [66/74] Built UT3.Kernel.Isolated (1.3s)
+✔ [68/74] Built UT3.Kernel.FarRound (1.3s)
+ℹ [70/74] Built UT3.Kernel.FarStart (1.1s)
+info: UT3/Kernel/FarStart.lean:194:0: 'UT3.Kernel.unique_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [72/74] Built Kernel43 (585ms)
+Build completed successfully (74 jobs).
+exit 0 seconds 40.766
+$ lake env lean KernelAudit.lean
+'UT3.Kernel.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Ample.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.one_line' depends on axioms: [propext]
+'UT3.Kernel.extend_trio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Core.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Core.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.diversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Twin.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.mid_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.after_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Sent.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Attack.axis' depends on axioms: [propext, Quot.sound]
+'UT3.Kernel.Attack.Loaded.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Attack.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Attack.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Attack.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Attack.begin44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.exact43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.plain43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.sharp43' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UT3.Can : Nat → Bool → Plain → Prop :=
+fun x x_1 x_2 => Nat.brecOn (motive := fun x => Bool → Plain → Prop) x Can._f x_1 x_2
+def UT3.Sharp43 : Prop :=
+∃ A B,
+  (∀ (defence : Player), WonBy A defence 43 true start []) ∧
+    (∀ (attack : Player) (n : Nat), n < 43 → ¬WonBy attack B n true start []) ∧
+      WonBy A B 43 true start [] ∧ ¬WonBy A B 42 true start []
+exact43 : Exact 43
+plain43 : Can 43 true start ∧ ∀ (n : Nat), n < 43 → ¬Can n true start
+sharp43 : Sharp43
+'UT3.Kernel.Far.Fits.attack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.Pursuit.race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.takeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.takeC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.rejectBB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.Far.last_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT3.Kernel.unique_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+unique_first : ∀ (m : Move), Can 42 false (start.play true m) ↔ m = (4, 4)
+exit 0 seconds 0.718
+$ lake env leanchecker -v --fresh Kernel43
+replaying Kernel43 with --fresh
+exit 0 seconds 95.438
+$ lake env leanexport Kernel43 -- UT3.Kernel.lower UT3.Kernel.upper UT3.Kernel.exact43 UT3.Kernel.plain43 UT3.Kernel.sharp43 UT3.Kernel.unique_first > good.jsonl
+exit 0 seconds 4.281
+UT3.Kernel.lower type 732918 proof 733944
+UT3.Kernel.upper type 772070 proof 772106
+UT3.Kernel.exact43 type 772671 proof 772701
+UT3.Kernel.plain43 type 772708 proof 772775
+UT3.Kernel.sharp43 type 776191 proof 776341
+UT3.Kernel.unique_first type 863641 proof 863739
+roots found, axioms ['Classical.choice', 'Quot.sound', 'propext']
+good bytes 44689503 sha256 aac4d1eb3787b8f15cb64a70a2f4d7b3653a31260855c46bcf441e901ea0938a
+wrong bytes 44689498 sha256 ba8d1e94ae452c2033361ef1d25bcc42b9cac69866407f4dbf54ba1a84537422
+good.json {"export_file_path": "good.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["UT3.Kernel.lower", "UT3.Kernel.upper", "UT3.Kernel.exact43", "UT3.Kernel.plain43", "UT3.Kernel.sharp43", "UT3.Kernel.unique_first", "UT3.Exact", "UT3.Sharp43"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin good.json
+theorem UT3.Kernel.lower : Not (UT3.Force (OfNat.ofNat 42) Bool.true UT3.empty) := _
+
+theorem UT3.Kernel.upper : UT3.Force (OfNat.ofNat 43) Bool.true UT3.empty := _
+
+theorem UT3.Kernel.exact43 : UT3.Exact (OfNat.ofNat 43) := _
+
+theorem UT3.Kernel.plain43 :
+  And (UT3.Can (OfNat.ofNat 43) Bool.true UT3.start)
+    (forall (n : Nat), LT.lt n (OfNat.ofNat 43) → Not (UT3.Can n Bool.true UT3.start)) :=
+  _
+
+theorem UT3.Kernel.sharp43 : UT3.Sharp43 := _
+
+theorem UT3.Kernel.unique_first (m : UT3.Move) :
+  Iff (UT3.Can (OfNat.ofNat 42) Bool.false (UT3.Plain.play UT3.start Bool.true m))
+    (Eq m (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 4))) :=
+  _
+
+def UT3.Exact (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (UT3.Force a._@._internal._hyg.0 Bool.true UT3.empty)
+    (forall (n : Nat), LT.lt n a._@._internal._hyg.0 → Not (UT3.Force n Bool.true UT3.empty))
+
+def UT3.Sharp43 :
+  Sort 0 :=
+  Exists
+    (fun (A : UT3.Player) =>
+    Exists
+      (fun (B : UT3.Player) =>
+      And (forall (defence : UT3.Player), UT3.WonBy A defence (OfNat.ofNat 43) Bool.true UT3.start List.nil)
+        (And
+          (forall (attack : UT3.Player) (n : Nat),
+          LT.lt n (OfNat.ofNat 43) → Not (UT3.WonBy attack B n Bool.true UT3.start List.nil))
+          (And (UT3.WonBy A B (OfNat.ofNat 43) Bool.true UT3.start List.nil)
+            (Not (UT3.WonBy A B (OfNat.ofNat 42) Bool.true UT3.start List.nil))))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5454 declarations with no errors
+exit 0 seconds 5.375
+$ lake env leanchecker --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 16.547
+$ lake env leanchecker-paranoid --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 14.922
+wrong.json {"export_file_path": "wrong.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["UT3.Kernel.lower", "UT3.Kernel.upper", "UT3.Kernel.exact43", "UT3.Kernel.plain43", "UT3.Kernel.sharp43", "UT3.Kernel.unique_first", "UT3.Exact", "UT3.Sharp43"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin wrong.json
+
+thread 'thread_1' (21828) panicked at src\tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit 101 seconds 4.828
+$ lake env leanchecker --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'UT3.Kernel.exact43':
+(kernel) declaration type mismatch, 'UT3.Kernel.exact43' has type
+  Type
+but it is expected to have type
+  UT3.Exact 43
+exit 1 seconds 11.203
+$ lake env leanchecker-paranoid --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'UT3.Kernel.exact43':
+(kernel) declaration type mismatch, 'UT3.Kernel.exact43' has type
+  Type
+but it is expected to have type
+  UT3.Exact (OfNat.ofNat.{0} Nat 43 (instOfNatNat 43))
+exit 1 seconds 15.313
+saved main.jsonl.gz 7055324 bytes, sha256 31bad737e29c3bd11d54c7cdf8393a1553db9bd8fbbb036b4a87a49ed1e0e4c5
+OK all requested proof checks and negative controls
+exit=0 wall=219.906s

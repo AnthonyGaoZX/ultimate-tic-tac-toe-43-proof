@@ -1,0 +1,35 @@
+UTC 2026-12-17T09:59:39.642178+00:00
+argv ["python", "ordered.py"]
+1 boards 1 ordered 1
+2 boards 8 ordered 8
+3 boards 8 ordered 8
+4 boards 56 ordered 56
+5 boards 28 ordered 56
+6 boards 168 ordered 336
+7 boards 56 ordered 336
+8 boards 280 ordered 1680
+9 boards 70 ordered 1680
+10 boards 280 ordered 6720
+11 boards 56 ordered 6720
+12 boards 168 ordered 20160
+13 boards 28 ordered 20160
+14 boards 56 ordered 40320
+15 boards 8 ordered 40320
+16 boards 8 ordered 40320
+17 boards 8 ordered 40320
+18 boards 64 ordered 322560
+19 boards 64 ordered 322560
+20 boards 448 ordered 2257920
+21 boards 224 ordered 2257920
+22 boards 1344 ordered 13547520
+23 boards 544 ordered 14031360
+24 boards 2744 ordered 70882560
+forks 48 483840
+shortened 24 725760
+retained per b [(0, 8830080), (1, 8890560), (2, 8830080), (3, 8890560), (5, 8890560), (6, 8830080), (7, 8890560), (8, 8830080)]
+before excluding shortened 71608320
+REJECT disallow second optimal reply ('layer', 23, 496, 13547520)
+REJECT ignore all sprints ('layer', 24, 2768, 71608320)
+REJECT admit duplicate move ('options', 1)
+OK ordered histories and three negative controls
+exit=0 wall=0.250s

@@ -1,0 +1,142 @@
+UTC 2026-12-17T09:59:40.014382+00:00
+argv ["python", "reproduce.py"]
+Python 3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]
++ python tests.py
+test_full_destination (__main__.GameTests.test_full_destination) ... ok
+test_known_finish (__main__.GameTests.test_known_finish) ... ok
+test_opening (__main__.GameTests.test_opening) ... ok
+test_owner_is_permanent (__main__.GameTests.test_owner_is_permanent) ... ok
+test_square_symmetry (__main__.GameTests.test_square_symmetry) ... ok
+test_upper (__main__.GameTests.test_upper) ... upper expanded 7977
+ok
+test_won_but_open (__main__.GameTests.test_won_but_open) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.475s
+
+OK
++ zig c++ -std=c++20 -O3 -DNDEBUG -march=native src/cross.cpp -o tmp/cross.exe
++ python crosscheck.py tmp/cross.exe
+positions 2970 free 331 drawn local field occurrences 455 minimax X no/yes [849, 231]
+PASS rules.py vs checker.py vs C++ rules, canonical states, costs and bounded minimax
++ zig c++ -std=c++20 -O3 -DNDEBUG -march=native src/solve.cpp -o tmp/solve.exe
++ python upper.py tmp/new-upper.gz
+upper expanded 7977
+tmp/new-upper.gz raw 10147 gzip 3947 sha256 8be8bd7a2bdc9be8411befdacf6863b49e51a4e06fd35bf9bc96aedd2f65ac2b
++ tmp/solve.exe 41 45000000 root tmp/generated.bin
+checkpoint 2000000 visited 3571993 time 1.95 active path 00 08 80 07 70 06 60 02 20 05 50 03 30 01 11 10 04 41 12 21 14 40 45 51 15 53 38 81 17 71 18 88 85
+checkpoint 4000000 visited 7160362 time 4.48 active path 00 08 80 07 70 06 60 02 20 05 50 03 30 01 14 44 40 04 41 10 73 34 46 64 43 38 84 42 24 45 54 47 76 67 72 27 77
+checkpoint 6000000 visited 10740456 time 7.30 active path 00 08 80 07 70 06 60 02 20 05 50 03 30 01 14 44 41 10 04 40 76 64 45 54 46 63 34 42 21 11 13 33 37 74 48 84 47
+checkpoint 8000000 visited 14249129 time 10.07 active path 00 08 80 07 70 06 60 02 20 05 50 03 34 44 40 04 41 14 43 30 01 10 81 11 13 31 15 54 46 64 48 84 42
+checkpoint 10000000 visited 17719438 time 14.03 active path 11 18 81 17 71 16 61 12 21 15 51 13 30 00 02 20 03 31 10 01 14 40 06 60 04 41 63
+checkpoint 12000000 visited 21270880 time 16.95 active path 11 18 81 17 71 16 61 12 21 15 51 13 31 10 02 22 20 01 14 42 24 41 80 03 36 62 25 52 27 72 26 67 70
+checkpoint 14000000 visited 24878649 time 19.57 active path 11 18 81 17 71 16 61 12 21 15 51 13 31 10 04 44 41 14 45 54 46 64 40 01 84 47 70 03 37 74 42 24 48 87 77
+checkpoint 16000000 visited 28371624 time 22.79 active path 11 18 81 17 71 16 61 12 21 15 51 13 33 31 10 03 30 01 14 43 36 63 34 41 84 47 76 67 73 32
+checkpoint 18000000 visited 31844784 time 28.64 active path 44 48 84 47 71 11 10 01 12 21 13 31 14 41 15 51 16 61 17 74 40 04 42 24 43 34 45 54 46 64 18 81 25 53 35
+checkpoint 20000000 visited 35373343 time 31.29 active path 44 48 84 47 74 46 64 42 24 45 54 43 34 41 10 00 01 14 40 04 80 03 36 60 06 61 16 63 31 13 37 70 08 83 38
+checkpoint 22000000 visited 38891382 time 34.21 active path 44 48 84 47 74 46 64 42 24 45 54 43 34 41 10 00 04 40 06 60 07 70 01 14 80 05 56 67 77 71 16
+checkpoint 24000000 visited 42424964 time 36.91 active path 44 48 84 47 74 46 64 42 24 45 54 43 34 41 14 40 04 11 13 30 01 10 05 50 08 80 00 07 75 55 51 12 20 03 31
+checkpoint 26000000 visited 45893309 time 39.43 active path 44 48 84 47 74 46 64 42 24 45 54 43 38 88 80 08 81 18 82 28 83 34 40 04 41 14 52 21 10 00 05 58 85 56 67
+DAG expanded=26314331 universal=5600848 edges=46338247 leaves=15889695 joins=4134222
+tag=root H=41 result=DELAY tt=26457357 visits=46662249 hits=4145819 leaves=16044578 alternatives=16600 repaired=14675 time=69.086s
+t=0 expanded=1 retried=0 repaired=0
+t=1 expanded=15 retried=0 repaired=0
+t=2 expanded=15 retried=0 repaired=0
+t=3 expanded=99 retried=0 repaired=0
+t=4 expanded=99 retried=0 repaired=0
+t=5 expanded=666 retried=0 repaired=0
+t=6 expanded=486 retried=0 repaired=0
+t=7 expanded=3069 retried=0 repaired=0
+t=8 expanded=1770 retried=0 repaired=0
+t=9 expanded=10248 retried=0 repaired=0
+t=10 expanded=5308 retried=0 repaired=0
+t=11 expanded=27941 retried=0 repaired=0
+t=12 expanded=13140 retried=0 repaired=0
+t=13 expanded=61875 retried=0 repaired=0
+t=14 expanded=26898 retried=0 repaired=0
+t=15 expanded=112167 retried=0 repaired=0
+t=16 expanded=45245 retried=0 repaired=0
+t=17 expanded=164729 retried=0 repaired=0
+t=18 expanded=62566 retried=0 repaired=0
+t=19 expanded=196236 retried=0 repaired=0
+t=20 expanded=70801 retried=0 repaired=0
+t=21 expanded=188123 retried=0 repaired=0
+t=22 expanded=65829 retried=0 repaired=0
+t=23 expanded=151317 retried=0 repaired=0
+t=24 expanded=54807 retried=0 repaired=0
+t=25 expanded=138374 retried=0 repaired=0
+t=26 expanded=65441 retried=0 repaired=0
+t=27 expanded=265026 retried=3 repaired=3
+t=28 expanded=171170 retried=0 repaired=0
+t=29 expanded=830265 retried=38 repaired=26
+t=30 expanded=598638 retried=0 repaired=0
+t=31 expanded=2795385 retried=166 repaired=67
+t=32 expanded=1643349 retried=0 repaired=0
+t=33 expanded=6726200 retried=617 repaired=224
+t=34 expanded=2134590 retried=0 repaired=0
+t=35 expanded=7271004 retried=1525 repaired=718
+t=36 expanded=582040 retried=0 repaired=0
+t=37 expanded=1645776 retried=3782 repaired=3168
+t=38 expanded=83159 retried=0 repaired=0
+t=39 expanded=231554 retried=10469 repaired=10469
+t=40 expanded=11936 retried=0 repaired=0
++ python upper.py tmp/new-lower.gz --pack tmp/generated.bin
+tmp/new-lower.gz raw 31959270 gzip 11071346 sha256 17c1a99ccfceea115dc5fe2a5f3d6e8b1113e13bb6f96ba834e6b30cf8f12c3f
+IDENTICAL DAG upper gzip identical True raw sha256 fa196c15fe967ede83bcb89ff7c8f8a5bf82be05da81aa66c91fa1863d35c827
+IDENTICAL DAG lower gzip identical True raw sha256 d115b67591382ca032face166ad41cd5a2399d649c56fa8a4a01536b6ecc3a51
++ python verify.py
+SHA-256 OK lower43.ut3.gz
+SHA-256 OK upper43.ut3.gz
++ python negative.py certs/lower43.ut3.gz certs/upper43.ut3.gz
+REJECT omit X(0,0) -> incomplete or extra legal moves
+REJECT O reuses X(0,0) -> occupied cell
+REJECT O leaves active field -> illegal active field
+REJECT truncated lower DAG -> truncated proof
+REJECT missing O reply -> incomplete or extra legal moves
+REJECT altered first X move -> incomplete or extra legal moves
+REJECT strategist chooses cell 81 -> illegal active field
+REJECT false 41 upper on 43 strategy -> upper strategy failed at turn 41
+REJECT extra proof bytes -> unused bytes
+REJECT truncated upper DAG -> truncated proof
+REJECT header mismatch -> claim mismatch
+REJECT changed lower target -> incomplete or extra legal moves
++ python checker.py certs/upper43.ut3.gz U 43
+file sha256 8be8bd7a2bdc9be8411befdacf6863b49e51a4e06fd35bf9bc96aedd2f65ac2b
+{'expanded': 7977, 'universal': 2159, 'edges': 13139, 'leaves': 270, 'joins': 4893, 'leaf_turns': {29: 3, 31: 12, 33: 33, 35: 57, 37: 69, 39: 57, 41: 30, 43: 9}}
+ACCEPT U 43 seconds 0.061
++ python checker.py certs/lower43.ut3.gz L 43
+file sha256 17c1a99ccfceea115dc5fe2a5f3d6e8b1113e13bb6f96ba834e6b30cf8f12c3f
+checked 2000000 elapsed 19.19
+checked 4000000 elapsed 40.38
+checked 6000000 elapsed 59.16
+checked 8000000 elapsed 79.6
+checked 10000000 elapsed 94.88
+checked 12000000 elapsed 111.64
+checked 14000000 elapsed 133.18
+checked 16000000 elapsed 152.01
+checked 18000000 elapsed 170.08
+checked 20000000 elapsed 190.38
+checked 22000000 elapsed 207.62
+checked 24000000 elapsed 226.7
+checked 26000000 elapsed 246.23
+{'expanded': 26314331, 'universal': 5600848, 'edges': 46338247, 'leaves': 15889695, 'joins': 4134222, 'leaf_turns': {28: 10, 29: 9, 30: 8021, 31: 20998, 32: 629710, 33: 599894, 34: 3932134, 35: 1535616, 36: 6557070, 37: 826485, 38: 1510659, 39: 90282, 40: 178807}}
+ACCEPT L 43 seconds 249.608
+VERIFIED: open variant, D* = 43 plies
++ zig c++ -std=c++20 -O3 -DNDEBUG -march=native src/fastcheck.cpp -o tmp/fastcheck.exe
++ python fastverify.py tmp/fastcheck.exe
+missing first branch L 43
+REJECT: universal mask mismatch wall=0.188s
+occupied cell L 43
+REJECT: already occupied wall=0.093s
+truncated U 43
+REJECT: missing data wall=0.047s
+trailing U 43
+REJECT: trailing bytes wall=0.047s
+overstrong bound U 41
+REJECT: horizon reached with no X win wall=0.047s
+full upper U 43
+ACCEPT U 43 expanded=7977 universal=2159 edges=13139 joins=4893 leaves=270 extra_one_ply_checks=0 free_choice_nodes=145 wall=0.046s
+full lower L 43
+ACCEPT L 43 expanded=26314331 universal=5600848 edges=46338247 joins=4134222 leaves=15889695 extra_one_ply_checks=11844394 free_choice_nodes=27999 wall=34.406s
+REPRODUCED both certificates from source, including negative controls
+exit=0 wall=384.250s

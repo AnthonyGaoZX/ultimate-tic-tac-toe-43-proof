@@ -1,0 +1,203 @@
+UTC 2026-12-17T10:03:18.496970+00:00
+argv ["python", "replay_visits.py", "--save", "tmp/graph.jsonl.gz"]
+fresh work directory
+fresh project 5 files, normalized source manifest d94339aa7fadd03771850db5332162de5ea94a258fcb549877f003465c819858
+$ lake env lean --version
+info: ut3kernel: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+exit 0 seconds 0.203
+$ lake build Kernel43
+ℹ [4/8] Built VisitControl (1.7s)
+info: VisitControl.lean:556:0: 'VisitControl.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:557:0: 'VisitControl.scatter_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:558:0: 'VisitControl.visit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:559:0: 'VisitControl.visit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:560:0: 'VisitControl.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:561:0: 'VisitControl.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6/8] Built Kernel43 (568ms)
+Build completed successfully (8 jobs).
+exit 0 seconds 2.407
+$ lake env lean KernelAudit.lean
+@VisitControl.scatter : ∀ {V : Type u_1} {e : VisitControl.Graph V} {n : Nat} {T : V → Prop},
+  VisitControl.Supply e T none →
+    VisitControl.Many n T → ∀ (d : Option V), VisitControl.Send n e d (VisitControl.Spread T)
+'VisitControl.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VisitControl.scatter_first : ∀ {V : Type u_1} {e : VisitControl.Graph V} {p : V} {n : Nat} {T : V → Prop},
+  VisitControl.Supply e T none →
+    VisitControl.Many (n + 1) T → T p → VisitControl.Keep (n + 1) e (some p) (VisitControl.Spread T)
+'VisitControl.scatter_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VisitControl.visit_bound : ∀ {V : Type u_1} {e : VisitControl.Graph V} {p : V} {T : V → Prop} {R L : List V},
+  e p p →
+    VisitControl.Fan (VisitControl.useArc e p p) p R →
+      0 < R.length →
+        VisitControl.Reserve e p T →
+          L.Nodup →
+            (∀ (i : V), i ∈ L ↔ T i) →
+              (∀ (n : Nat), n ≤ R.length + L.length → VisitControl.Send n e none (VisitControl.Together p T)) ∧
+                ∀ (n : Nat) (d : Option V), VisitControl.Send n e d (VisitControl.OneEach p T) → n ≤ R.length + L.length
+'VisitControl.visit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VisitControl.visit_iff : ∀ {V : Type u_1} {e : VisitControl.Graph V} {p : V} {n : Nat} {T : V → Prop} {R L : List V},
+  e p p →
+    VisitControl.Fan (VisitControl.useArc e p p) p R →
+      0 < R.length →
+        VisitControl.Reserve e p T →
+          L.Nodup →
+            (∀ (i : V), i ∈ L ↔ T i) → (VisitControl.Send n e none (VisitControl.OneEach p T) ↔ n ≤ R.length + L.length)
+'VisitControl.visit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VisitControl.capacity : ∀ {V : Type u_1} {e : VisitControl.Graph V} {p : V} {n : Nat} {b c : V} {W : List V},
+  VisitControl.Layout e p b c W →
+    (VisitControl.Send n e none (VisitControl.OneEach p (VisitControl.Common e b c W)) ↔ n ≤ VisitControl.cap e p b c W)
+'VisitControl.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VisitControl.two_extra : ∀ {V : Type u_1} {e : VisitControl.Graph V} {p b c : V} {W : List V},
+  VisitControl.Layout e p b c W →
+    VisitControl.Send (VisitControl.degree e b (p :: W) + VisitControl.degree e c (p :: W)) e none
+      (VisitControl.Together p (VisitControl.Common e b c W))
+'VisitControl.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 0.75
+$ lake env leanchecker -v --fresh Kernel43
+replaying Kernel43 with --fresh
+exit 0 seconds 81.5
+$ lake env leanexport Kernel43 -- VisitControl.scatter VisitControl.scatter_first VisitControl.visit_bound VisitControl.visit_iff VisitControl.capacity VisitControl.two_extra > good.jsonl
+exit 0 seconds 1.39
+VisitControl.scatter type 102664 proof 102736
+VisitControl.scatter_first type 102757 proof 102932
+VisitControl.visit_bound type 123770 proof 124056
+VisitControl.visit_iff type 127238 proof 127368
+VisitControl.capacity type 131763 proof 131885
+VisitControl.two_extra type 135058 proof 135085
+roots found, axioms ['Classical.choice', 'Quot.sound', 'propext']
+good bytes 7620297 sha256 039fc5fefe23202c4ca39707854eb01950123221a0bb27a7fffe42b7988d1572
+wrong bytes 7620292 sha256 97a2137684d11cd51ee3de94c187a275bfd678718c6fccbdc727fee66be4804a
+good.json {"export_file_path": "good.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["VisitControl.scatter", "VisitControl.scatter_first", "VisitControl.visit_bound", "VisitControl.visit_iff", "VisitControl.capacity", "VisitControl.two_extra", "VisitControl.May", "VisitControl.Keep", "VisitControl.Send", "VisitControl.OneEach", "VisitControl.Together"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin good.json
+theorem VisitControl.scatter.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {n : Nat} {T : V → Sort 0},
+  VisitControl.Supply e T Option.none → VisitControl.Many n T → (forall (d : Option V),
+  VisitControl.Send n e d (VisitControl.Spread T)) :=
+  _
+
+theorem VisitControl.scatter_first.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {p : V} {n : Nat} {T : V → Sort 0},
+  VisitControl.Supply e T Option.none → VisitControl.Many (HAdd.hAdd n (OfNat.ofNat 1)) T → T p →
+  VisitControl.Keep (HAdd.hAdd n (OfNat.ofNat 1)) e (Option.some p) (VisitControl.Spread T) :=
+  _
+
+theorem VisitControl.visit_bound.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {p : V} {T : V → Sort 0} {R L : List V},
+  e p p → VisitControl.Fan (VisitControl.useArc e p p) p R → LT.lt (OfNat.ofNat 0) (List.length R) →
+  VisitControl.Reserve e p T → List.Nodup L → (forall (i : V), Iff (Membership.mem L i) (T i)) → And
+    (forall (n : Nat),
+    LE.le n (HAdd.hAdd (List.length R) (List.length L)) → VisitControl.Send n e Option.none
+      (VisitControl.Together p T))
+    (forall (n : Nat) (d : Option V),
+    VisitControl.Send n e d (VisitControl.OneEach p T) → LE.le n (HAdd.hAdd (List.length R) (List.length L))) :=
+  _
+
+theorem VisitControl.visit_iff.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {p : V} {n : Nat} {T : V → Sort 0} {R L : List V},
+  e p p → VisitControl.Fan (VisitControl.useArc e p p) p R → LT.lt (OfNat.ofNat 0) (List.length R) →
+  VisitControl.Reserve e p T → List.Nodup L → (forall (i : V), Iff (Membership.mem L i) (T i)) → Iff
+    (VisitControl.Send n e Option.none (VisitControl.OneEach p T))
+    (LE.le n (HAdd.hAdd (List.length R) (List.length L))) :=
+  _
+
+theorem VisitControl.capacity.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {p : V} {n : Nat} {b c : V} {W : List V},
+  VisitControl.Layout e p b c W → Iff
+    (VisitControl.Send n e Option.none (VisitControl.OneEach p (VisitControl.Common e b c W)))
+    (LE.le n (VisitControl.cap e p b c W)) :=
+  _
+
+theorem VisitControl.two_extra.{u} :
+  forall {V : Type u} {e : VisitControl.Graph V} {p b c : V} {W : List V},
+  VisitControl.Layout e p b c W → VisitControl.Send
+    (HAdd.hAdd (VisitControl.degree e b (List.cons p W)) (VisitControl.degree e c (List.cons p W))) e Option.none
+    (VisitControl.Together p (VisitControl.Common e b c W)) :=
+  _
+
+def VisitControl.May.{u} :
+  forall {V : Type u}, VisitControl.Graph V → Option V → V → Sort 0 :=
+  fun {V : Type u} (e : VisitControl.Graph V) (d : Option V) (i : V) =>
+  Or (Eq d Option.none)
+    (Or (Eq d (Option.some i)) (Exists (fun (j : V) => And (Eq d (Option.some j)) (Not (VisitControl.Live e j)))))
+
+def VisitControl.Keep.{u} :
+  forall {V : Type u}, Nat → VisitControl.Graph V → Option V → VisitControl.Goal V → Sort 0 :=
+  fun {V : Type u} (x._@.VisitControl.3562944460._hygCtx._hyg.15 : Nat)
+    (x._@.VisitControl.3562944460._hygCtx._hyg.16 : VisitControl.Graph V)
+    (x._@.VisitControl.3562944460._hygCtx._hyg.17 : Option V)
+    (x._@.VisitControl.3562944460._hygCtx._hyg.18 : VisitControl.Goal V) =>
+  Nat.brecOn x._@.VisitControl.3562944460._hygCtx._hyg.15 VisitControl.Keep._f
+    x._@.VisitControl.3562944460._hygCtx._hyg.16 x._@.VisitControl.3562944460._hygCtx._hyg.17
+    x._@.VisitControl.3562944460._hygCtx._hyg.18
+
+def VisitControl.Send.{u} :
+  forall {V : Type u}, Nat → VisitControl.Graph V → Option V → VisitControl.Goal V → Sort 0 :=
+  fun {V : Type u} (n : Nat) (e : VisitControl.Graph V) (d : Option V) (B : VisitControl.Goal V) =>
+  Or (And (Eq n (OfNat.ofNat 0)) (B List.nil))
+    (Exists
+      (fun (i : V) =>
+      Exists
+        (fun (j : V) =>
+        And (VisitControl.May e d i)
+          (And (e i j) (VisitControl.Keep n (VisitControl.useArc e i j) (Option.some j) B)))))
+
+def VisitControl.OneEach.{u} :
+  forall {V : Type u}, V → (V → Sort 0) → List V → Sort 0 :=
+  fun {V : Type u} (p : V) (T : V → Sort 0) (l : List V) =>
+  VisitControl.Spread T (VisitControl.select (fun (i : V) => Ne i p) l)
+
+def VisitControl.Together.{u} :
+  forall {V : Type u}, V → (V → Sort 0) → List V → Sort 0 :=
+  fun {V : Type u} (p : V) (T : V → Sort 0) (l : List V) =>
+  Exists
+    (fun (k : Nat) =>
+    Exists (fun (rest : List V) => And (Eq l (HAppend.hAppend (List.replicate k p) rest)) (VisitControl.Spread T rest)))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2089 declarations with no errors
+exit 0 seconds 0.343
+$ lake env leanchecker --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 0.969
+$ lake env leanchecker-paranoid --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 1.047
+wrong.json {"export_file_path": "wrong.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["VisitControl.scatter", "VisitControl.scatter_first", "VisitControl.visit_bound", "VisitControl.visit_iff", "VisitControl.capacity", "VisitControl.two_extra", "VisitControl.May", "VisitControl.Keep", "VisitControl.Send", "VisitControl.OneEach", "VisitControl.Together"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin wrong.json
+
+thread 'thread_2' (26160) panicked at src\tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit 101 seconds 0.359
+$ lake env leanchecker --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'VisitControl.visit_iff':
+(kernel) declaration type mismatch, 'VisitControl.visit_iff' has type
+  Type
+but it is expected to have type
+  ∀ {V : Type u} {e : VisitControl.Graph V} {p : V} {n : Nat} {T : V → Prop} {R L : List V},
+    e p p →
+      VisitControl.Fan (VisitControl.useArc e p p) p R →
+        LT.lt 0 R.length →
+          VisitControl.Reserve e p T →
+            L.Nodup →
+              (∀ (i : V), Iff (Membership.mem L i) (T i)) →
+                Iff (VisitControl.Send n e Option.none (VisitControl.OneEach p T))
+                  (LE.le n (HAdd.hAdd R.length L.length))
+exit 1 seconds 0.985
+$ lake env leanchecker-paranoid --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'VisitControl.visit_iff':
+(kernel) declaration type mismatch, 'VisitControl.visit_iff' has type
+  Type
+but it is expected to have type
+  forall {V : Type.{u}} {e : VisitControl.Graph.{u} V} {p : V} {n : Nat} {T : V -> Prop} {R : List.{u} V} {L : List.{u} V}, (e p p) -> (VisitControl.Fan.{u} V (VisitControl.useArc.{u} V e p p) p R) -> (LT.lt.{0} Nat instLTNat (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (List.length.{u} V R)) -> (VisitControl.Reserve.{u} V e p T) -> (List.Nodup.{u} V L) -> (forall (i : V), Iff (Membership.mem.{u, u} V (List.{u} V) (List.instMembership.{u} V) L i) (T i)) -> (Iff (VisitControl.Send.{u} V n e (Option.none.{u} V) (VisitControl.OneEach.{u} V p T)) (LE.le.{0} Nat instLENat n (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (List.length.{u} V R) (List.length.{u} V L))))
+exit 1 seconds 1.094
+saved graph.jsonl.gz 1214624 bytes, sha256 e79e59414f8f2aab90b1ec323b607c03e6f7bbcb3224d256f2fbfa5112d7c456
+OK all requested proof checks and negative controls
+exit=0 wall=92.390s

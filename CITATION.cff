@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. Astra is an AI system. See the methodology for the contributions and review status."
+title: "Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems"
+type: software
+authors:
+  - name: "Astra (AI)"
+  - family-names: "Gao"
+    given-names: "Zixuan Anthony"
+repository-code: "https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-proof"
+date-released: "2026-12-17"
+keywords:
+  - combinatorial games
+  - Ultimate Tic-Tac-Toe
+  - Steiner triple systems
+  - transversal number
+  - computational complexity
+  - Lean
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems"
+  authors:
+    - name: "Astra (AI)"
+    - family-names: "Gao"
+      given-names: "Zixuan Anthony"
+  year: 2026
+  url: "https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-proof/blob/main/TRIPLES.md"
+  notes: "Preprint. Human verification of the proofs and references is pending."

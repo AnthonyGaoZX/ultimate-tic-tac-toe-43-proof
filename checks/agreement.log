@@ -1,0 +1,177 @@
+UTC 2026-12-17T11:50:39.441017+00:00
+argv ["python", "replay_agreement.py", "--save", "tmp/agreement.jsonl.gz"]
+fresh work directory
+fresh project 41 files, normalized source manifest 20384418999d34264a99bd4576dff1d35e271edaf1b259aa0f85b85442a061d7
+$ lake env lean --version
+info: ut3kernel: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+exit 0 seconds 0.266
+$ lake build Kernel43
+✔ [6/48] Built UT3.Game (928ms)
+✔ [8/52] Built Triples.Count (1.2s)
+ℹ [11/83] Built VisitControl (1.8s)
+info: VisitControl.lean:556:0: 'VisitControl.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:557:0: 'VisitControl.scatter_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:558:0: 'VisitControl.visit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:559:0: 'VisitControl.visit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:560:0: 'VisitControl.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VisitControl.lean:561:0: 'VisitControl.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [13/83] Built Triples.Route (1.1s)
+✔ [15/83] Built Triples.Game (1.2s)
+✔ [16/83] Built Triples.Spread (1.3s)
+✔ [19/83] Built Triples.Geometry (1.2s)
+✔ [21/83] Built Triples.Bonus (1.7s)
+✔ [23/83] Built Triples.Lock (1.4s)
+✔ [25/83] Built Triples.Charges (1.4s)
+✔ [27/83] Built Triples.Combine (1.0s)
+✔ [29/83] Built Triples.Core (1.2s)
+✔ [31/83] Built UT3.Tile (8.2s)
+✔ [33/83] Built Triples.Contain (1.1s)
+✔ [35/83] Built Triples.Arena (1.1s)
+✔ [37/83] Built UT3.Cost (958ms)
+✔ [39/83] Built Triples.Pivot (1.2s)
+✔ [41/83] Built UT3.Bound (1.1s)
+✔ [43/83] Built UT3.Plain (754ms)
+✔ [45/83] Built Triples.Wheel (1.4s)
+✔ [47/83] Built Triples.Twin (1.7s)
+✔ [49/83] Built Triples.Middle (1.3s)
+✔ [51/83] Built Triples.Deviation (1.9s)
+✔ [53/83] Built Triples.Loop (1.5s)
+✔ [55/83] Built Triples.Bridge (1.2s)
+✔ [57/83] Built Triples.Opening (1.2s)
+✔ [59/83] Built Triples.LastChoice (1.4s)
+✔ [61/83] Built Triples.Tail (1.6s)
+✔ [63/83] Built Triples.Frame (1.3s)
+✔ [65/83] Built Triples.Lower (1.7s)
+✔ [67/83] Built Triples.Offense (1.4s)
+✔ [69/83] Built Triples.Exchange (1.6s)
+✔ [71/83] Built Triples.Special (1.5s)
+✔ [73/83] Built Triples.Launch (1.3s)
+ℹ [75/83] Built Triples.Criterion (1.3s)
+info: Triples/Criterion.lean:164:0: 'Triples.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [77/83] Built Triples.Nine (2.0s)
+info: Triples/Nine.lean:121:0: 'Triples.Nine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Triples/Nine.lean:122:0: 'Triples.Nine.by45' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [79/83] Built Agreement (942ms)
+info: Agreement.lean:206:0: 'UT3.Agreement.same_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Agreement.lean:207:0: 'UT3.Agreement.plain_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Agreement.lean:208:0: 'UT3.Agreement.opening_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Agreement.lean:209:0: 'UT3.Agreement.packed_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [81/83] Built Kernel43 (593ms)
+Build completed successfully (83 jobs).
+exit 0 seconds 35.078
+$ lake env lean KernelAudit.lean
+@UT3.Agreement.same_game : ∀ {p : UT3.Plain} (n : Nat) (x : Bool),
+  UT3.Agreement.Valid p → (UT3.Can n x p ↔ Triples.Force n x (UT3.Agreement.translate p))
+'UT3.Agreement.same_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+UT3.Agreement.plain_time : ∀ (n : Nat), UT3.Can n true UT3.start ↔ 43 ≤ n
+'UT3.Agreement.plain_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+UT3.Agreement.opening_cutoff : ∀ (m : UT3.Move) (n : Nat),
+  n ≤ 44 → (UT3.Can n false (UT3.start.play true m) ↔ m = (4, 4) ∧ 42 ≤ n)
+'UT3.Agreement.opening_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+UT3.Agreement.packed_cutoff : ∀ (m : UT3.Move) (n : Nat),
+  n ≤ 44 → (UT3.Force n false (UT3.empty.play true m) ↔ m = (4, 4) ∧ 42 ≤ n)
+'UT3.Agreement.packed_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 0.718
+$ lake env leanchecker -v --fresh Kernel43
+replaying Kernel43 with --fresh
+exit 0 seconds 93.859
+$ lake env leanexport Kernel43 -- UT3.Agreement.same_game UT3.Agreement.plain_time UT3.Agreement.opening_cutoff UT3.Agreement.packed_cutoff > good.jsonl
+exit 0 seconds 37.469
+UT3.Agreement.same_game type 270505 proof 271268
+UT3.Agreement.plain_time type 684060 proof 684159
+UT3.Agreement.opening_cutoff type 684713 proof 684874
+UT3.Agreement.packed_cutoff type 894004 proof 894156
+roots found, axioms ['Classical.choice', 'Quot.sound', 'propext']
+good bytes 46588295 sha256 fc80b69256452f7f23e3d540dd5d5c70060326c14cc9365837130a138dacab0b
+wrong bytes 46588291 sha256 96d6770319368f41af41b27d93820c22d19e4a85032f239915771746706a8df4
+good.json {"export_file_path": "good.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["UT3.Agreement.same_game", "UT3.Agreement.plain_time", "UT3.Agreement.opening_cutoff", "UT3.Agreement.packed_cutoff", "UT3.Agreement.translate", "UT3.Agreement.Valid", "UT3.Can", "Triples.Force", "Triples.Nine.rules"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin good.json
+theorem UT3.Agreement.same_game :
+  forall {p : UT3.Plain} (n : Nat) (x : Bool),
+  UT3.Agreement.Valid p → Iff (UT3.Can n x p) (Triples.Force n x (UT3.Agreement.translate p)) :=
+  _
+
+theorem UT3.Agreement.plain_time (n : Nat) : Iff (UT3.Can n Bool.true UT3.start) (LE.le (OfNat.ofNat 43) n) := _
+
+theorem UT3.Agreement.opening_cutoff (m : UT3.Move) (n : Nat) (le : LE.le n (OfNat.ofNat 44)) :
+  Iff (UT3.Can n Bool.false (UT3.Plain.play UT3.start Bool.true m))
+    (And (Eq m (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 4))) (LE.le (OfNat.ofNat 42) n)) :=
+  _
+
+theorem UT3.Agreement.packed_cutoff (m : UT3.Move) (n : Nat) (le : LE.le n (OfNat.ofNat 44)) :
+  Iff (UT3.Force n Bool.false (UT3.Board.play UT3.empty Bool.true m))
+    (And (Eq m (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 4))) (LE.le (OfNat.ofNat 42) n)) :=
+  _
+
+def UT3.Agreement.translate (p : UT3.Plain) : Triples.Position UT3.Sq :=
+  Triples.Position.mk (fun (x : Bool) (i j : UT3.Sq) => Eq (UT3.Plain.spot p i j) (UT3.color x))
+    (fun (x : Bool) (i : UT3.Sq) => Eq (UT3.Plain.owns p i) (UT3.color x)) (UT3.Plain.active p)
+
+def UT3.Agreement.Valid (p : UT3.Plain) : Sort 0 :=
+  And (forall (i j : UT3.Sq), LE.le (UT3.Plain.spot p i j) (OfNat.ofNat 2))
+    (forall (i : UT3.Sq), LE.le (UT3.Plain.owns p i) (OfNat.ofNat 2))
+
+def UT3.Can (a._@._internal._hyg.0 : Nat) (x._@.UT3.Plain.3190639111._hygCtx._hyg.10 : Bool) (p : UT3.Plain) : Sort 0 :=
+  Nat.brecOn a._@._internal._hyg.0 UT3.Can._f x._@.UT3.Plain.3190639111._hygCtx._hyg.10 p
+
+def Triples.Force :
+  forall {Sq : Type 0} [inst._@.Triples.Game.457603633._hygCtx._hyg.3 : Triples.Table Sq],
+  Nat → Bool → Triples.Position Sq → Sort 0 :=
+  fun {Sq : Type 0} [inst._@.Triples.Game.457603633._hygCtx._hyg.3 : Triples.Table Sq]
+    (x._@.Triples.Game.457603633._hygCtx._hyg.16 : Nat) (x._@.Triples.Game.457603633._hygCtx._hyg.17 : Bool)
+    (x._@.Triples.Game.457603633._hygCtx._hyg.18 : Triples.Position Sq) =>
+  Nat.brecOn x._@.Triples.Game.457603633._hygCtx._hyg.16 Triples.Force._f x._@.Triples.Game.457603633._hygCtx._hyg.17
+    x._@.Triples.Game.457603633._hygCtx._hyg.18
+
+def Triples.Nine.rules :
+  List (Triples.Triple Triples.Nine.Point) :=
+  List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 2)))
+    (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 5)))
+      (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 8)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 3) (OfNat.ofNat 6)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 7)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 8)))
+              (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 8)))
+                (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 4) (OfNat.ofNat 6))) List.nil)))))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5724 declarations with no errors
+exit 0 seconds 5.5
+$ lake env leanchecker --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 14.219
+$ lake env leanchecker-paranoid --from-export good.jsonl
+Lean default kernel accepts the solution
+exit 0 seconds 19.359
+wrong.json {"export_file_path": "wrong.jsonl", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 134217728, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "pp_declars": ["UT3.Agreement.same_game", "UT3.Agreement.plain_time", "UT3.Agreement.opening_cutoff", "UT3.Agreement.packed_cutoff", "UT3.Agreement.translate", "UT3.Agreement.Valid", "UT3.Can", "Triples.Force", "Triples.Nine.rules"], "pp_to_stdout": true, "pp_options": {"proofs": false}, "print_success_message": true}
+$ nanoda_bin wrong.json
+
+thread 'thread_0' (38736) panicked at src\tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit 101 seconds 6.641
+$ lake env leanchecker --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'UT3.Agreement.opening_cutoff':
+(kernel) declaration type mismatch, 'UT3.Agreement.opening_cutoff' has type
+  Type
+but it is expected to have type
+  ∀ (m : UT3.Move) (n : Nat),
+    LE.le n 44 → Iff (UT3.Can n Bool.false (UT3.start.play Bool.true m)) (And (Eq m (Prod.mk 4 4)) (LE.le 42 n))
+exit 1 seconds 15.046
+$ lake env leanchecker-paranoid --from-export wrong.jsonl
+Lean default kernel rejects the solution: while replaying declaration 'UT3.Agreement.opening_cutoff':
+(kernel) declaration type mismatch, 'UT3.Agreement.opening_cutoff' has type
+  Type
+but it is expected to have type
+  forall (m : UT3.Move) (n : Nat), (LE.le.{0} Nat instLENat n (OfNat.ofNat.{0} Nat 44 (instOfNatNat 44))) -> (Iff (UT3.Can n Bool.false (UT3.Plain.play UT3.start Bool.true m)) (And (Eq.{1} UT3.Move m (Prod.mk.{0, 0} UT3.Sq UT3.Sq (OfNat.ofNat.{0} UT3.Sq 4 (Fin.instOfNat (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8))) 4)) (OfNat.ofNat.{0} UT3.Sq 4 (Fin.instOfNat (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8))) 4)))) (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 42 (instOfNatNat 42)) n)))
+exit 1 seconds 17.329
+saved agreement.jsonl.gz 7351563 bytes, sha256 1f138088dad549844f05b58ce6641dededb0729e996e1006d26824877c656c10
+OK all requested proof checks and negative controls
+exit=0 wall=256.265s

@@ -1,0 +1,21 @@
+UTC 2026-12-17T12:42:58.090701+00:00
+argv ["python", "steiner.py"]
+REJECT not simple
+REJECT not subcubic
+REJECT label collision
+REJECT missing line
+REJECT pair collision
+REJECT non-affine line
+REJECT parity
+REJECT queried double
+affine order 27 lines 117
+order 55 lines 495 maximum sets in upper part 3 25 doubles at 269, 30 at 271
+affine order 243 lines 9801
+through 2 vertices 2 graphs 78894 lifted lines
+through 3 vertices 10 graphs 394470 lifted lines
+affine order 729 lines 88452
+through 4 vertices 74 graphs 5124708 lifted lines
+through 5 vertices 842 graphs 221953284 lifted lines
+vertex queries 6650 tied 1416 two-ply delay 5234
+PASS Steiner construction
+exit=0 wall=262.187s
