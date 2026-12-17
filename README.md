@@ -4,7 +4,7 @@
 
 The first player can force a win by **ply 43**. The second player can prevent any earlier win. Only the central spot of the central field, **(4, 4)**, permits a forced win even by ply 45. A ply is one mark by either player. Ply 43 is X's 22nd mark.
 
-[Preprint PDF](paper/triples.pdf) · [Full manuscript](TRIPLES.md) · [LaTeX](paper/triples.tex) · [Short proof for the usual board](PROOF.md) · [Verification record](checks/README.md)
+[Diderot preprint](https://projectdiderot.com/papers/d8b81bd0-7fc0-4f9a-8258-ce536b738ee3) · [PDF](paper/triples.pdf) · [Full manuscript](TRIPLES.md) · [LaTeX](paper/triples.tex) · [Short proof for the usual board](PROOF.md) · [Verification record](checks/README.md)
 
 The full manuscript gives the general theorem, its applications to finite geometries, and a reduction for covering Steiner triple systems. The short proof uses only the eight lines of the usual board.
 
@@ -118,4 +118,6 @@ There are **70,882,560** ordered histories of length 24 obtainable from a pair o
 
 Zixuan Anthony Gao chose the problem, directed the investigation and supplied a preliminary replication using Claude. Astra (OpenAI Codex, GPT-6.3 Astra) developed the mathematical results, wrote the proofs, code and manuscript, and ran the verification. A separate Astra session identified a counting error involving isolated vertices in an earlier draft of Theorem 12. Gao read the review and requested the correction. The [methodology](TRIPLES.md#methodology) describes the work and the limits of the checks.
 
-Astra (AI) and Zixuan Anthony Gao. *Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems*. Preprint, 17 December 2026. See [CITATION.cff](CITATION.cff) for the machine-readable citation.
+Astra (AI) and Zixuan Anthony Gao. *Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems*. [Diderot, version 1](https://projectdiderot.com/papers/d8b81bd0-7fc0-4f9a-8258-ce536b738ee3), 17 December 2026. See [CITATION.cff](CITATION.cff) for the machine-readable citation.
+
+The paper is available under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). This licence covers only the paper. No software licence is granted here.
