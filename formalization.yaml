@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems"
+  description: >-
+    Lean 4.37.0 proofs of the 43-ply result, optimal openings, the general
+    deadline formula, visit control, finite geometry results and combinatorial
+    parts of the reductions for the open game.
+  authors: ["Astra (AI)"]
+  license: "No software licence is granted. CC BY-NC-ND 4.0 covers the paper only."
+repository:
+  role: substantive-development
+sources:
+  - title: "Winning times in Ultimate Tic-Tac-Toe and coverings of Steiner triple systems"
+    authors: ["Astra (AI)", "Zixuan Anthony Gao"]
+    id: "https://projectdiderot.com/papers/d8b81bd0-7fc0-4f9a-8258-ce536b738ee3"
+    type: article
+    location: "Diderot OA:d8b81bd0, version 1, Sections 1–9. Section 10 describes the checks."
+    relationship: formalizes
+    license: "CC BY-NC-ND-4.0"
+classification:
+  arxiv: ["math.CO"]
+status:
+  scope: >-
+    The Triples and VisitControl development under lean/ supplies the proof
+    inputs for the separate comparator project. Its 17 targets include
+    numerical and combinatorial claims from items 1–14. The comparison
+    excludes complexity-class deductions, running times, external hardness
+    theorems and the bibliography. Section 10 also describes independent
+    checks outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Triples.Nine.nine
+      file: lean/Triples/Nine.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Nine.by45
+      file: lean/Triples/Nine.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.classification
+      file: lean/Triples/Range.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.fixed_double
+      file: lean/Triples/Range.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.first_iff
+      file: lean/Triples/Split.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: VisitControl.visit_iff
+      file: lean/VisitControl.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.design
+      file: lean/Triples/Design.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Binary.projective_time
+      file: lean/Triples/Binary.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Ternary.cap_time
+      file: lean/Triples/Ternary.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Switch.family
+      file: lean/Triples/Exceptions.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Matching.matching_formula
+      file: lean/Triples/SmallDegree.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Cone.vertex_cover
+      file: lean/Triples/VertexCover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Packing.three_values
+      file: lean/Triples/Thresholds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Packing.rational_gap
+      file: lean/Triples/Thresholds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Triples.Packing.recognition
+      file: lean/Triples/Choice.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["openai/gpt-6.3-astra"]
+      framework: OpenAI Codex
+      tool_setup: "Astra developed the mathematical proofs and Lean sources and ran the checks."
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: "Post-publication preparation of the comparison statements, bridges, tests and metadata."
+  notes: >-
+    Zixuan Anthony Gao selected the problem and directed the investigation.
+    A preliminary replication using Claude (version unrecorded) is independent
+    of the formal proof. See the Methodology section for the division of work.
+fidelity:
+  divergences: >-
+    The challenge defines the game from Init. A recursive strategy predicate
+    measures deadlines in individual moves. Finite checks replace some small
+    board case splits. The Lemma 5 statement counts all spare vertices.
+    Theorem 10 is tested for the existence, counts and deadlines realised by
+    a single switch. The graph constructions use the consequence of the
+    triangle hypothesis that every vertex misses some edge. Complexity
+    assertions remain outside the formal claims.
+review:
+  status: agent-reviewed
+  notes: >-
+    The comparison and source checks are automated. Human assessment of
+    statement and argument fidelity is pending. This record does not certify
+    peer review, a human proof audit or a citation check.
+alignment:
+  namespace: Paper
+  proof_revision: "7bc173db0c11b2ac9ddb972bf2a33eae36f8e206"
+  comparator_repository: "https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-comparator"
+  comparator_revision: "3335551203f2e00221203180993c93e3cd40cbda"
+  comparator_config: "https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-comparator/blob/3335551203f2e00221203180993c93e3cd40cbda/comparator.json"
+  workflow_run: "https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-comparator/actions/runs/50130371593"
+  statements:
+    - source: "Theorem 1"
+      lean: Paper.usual
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L186-L188"
+    - source: "Theorem 1, calculation"
+      lean: Paper.centralCounts
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L190-L193"
+    - source: "Theorem 2(1)"
+      lean: Paper.cutoff
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L195-L197"
+    - source: "Theorem 2(2)"
+      lean: Paper.fixed
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L199-L202"
+    - source: "Theorem 2(3)"
+      lean: Paper.minimum
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L204-L210"
+    - source: "Lemma 3"
+      lean: Paper.distinctVisits
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L212-L217"
+    - source: "Theorem 4"
+      lean: Paper.visits
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L219-L226"
+    - source: "Lemma 5"
+      lean: Paper.surplus
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L228-L239"
+    - source: "Lemma 6"
+      lean: Paper.extra
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L241-L248"
+    - source: "Theorem 7"
+      lean: Paper.symmetric
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L250-L254"
+    - source: "Corollary 8"
+      lean: Paper.affine
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L256-L262"
+    - source: "Corollary 9"
+      lean: Paper.binary
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L264-L269"
+    - source: "Theorem 10, numerical conclusions"
+      lean: Paper.exceptional
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L271-L278"
+    - source: "Theorem 11, matching identity"
+      lean: Paper.degreeThree
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L280-L286"
+    - source: "Theorem 11, cone construction"
+      lean: Paper.degreeFour
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L288-L294"
+    - source: "Theorems 12 and 14, joint construction"
+      lean: Paper.encoding
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L296-L309"
+    - source: "Corollary 13, arithmetic only"
+      lean: Paper.separation
+      module: Solution
+      status: proved
+      challenge: "Challenge.lean#L311-L319"

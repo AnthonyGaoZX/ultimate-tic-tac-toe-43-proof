@@ -10,6 +10,8 @@ The full manuscript gives the general theorem, its applications to finite geomet
 
 **Review status.** This is an AI-assisted preprint. Astra developed the proofs and wrote the text. Human verification of the proofs and references is pending. The preprint has not been peer reviewed.
 
+[Lean comparison](https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-comparator) checks 17 statements from the paper, including both claims of Theorem 1. The [proof map](https://github.com/AnthonyGaoZX/ultimate-tic-tac-toe-43-comparator/blob/main/REVIEW.md) gives their scope and where to find each argument. See [formalization.yaml](formalization.yaml) for the proof inputs and review status. Running times and complexity classifications remain outside the comparison.
+
 ## Which rules?
 
 Number the fields and spots from 0 to 8 in row-major order. After a move in spot *j*, the opponent must play in field *j* unless it is full. The first player to complete a line in a field owns it permanently. **A won field stays playable.** Owning three fields in a line wins the game. The theorem concerns the open rules of [Bertholon et al.](https://arxiv.org/abs/2006.02353v2), who gave the bounds 29 and 43.
