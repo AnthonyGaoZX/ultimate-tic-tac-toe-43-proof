@@ -4,7 +4,7 @@
 
 The first player can force a win by **ply 43**. The second player can prevent any earlier win. Only the central spot of the central field, **(4, 4)**, permits a forced win even by ply 45. A ply is one mark by either player. Ply 43 is X's 22nd mark.
 
-[Diderot preprint](https://projectdiderot.com/papers/d8b81bd0-7fc0-4f9a-8258-ce536b738ee3) · [PDF](paper/triples.pdf) · [Full manuscript](TRIPLES.md) · [LaTeX](paper/triples.tex) · [Short proof for the usual board](PROOF.md) · [Verification record](checks/README.md)
+[Abstract and full text](https://anthonygaozx.github.io/ultimate-tic-tac-toe-43-proof/) · [Diderot preprint](https://projectdiderot.com/papers/d8b81bd0-7fc0-4f9a-8258-ce536b738ee3) · [PDF](paper/triples.pdf) · [Full manuscript](TRIPLES.md) · [LaTeX](paper/triples.tex) · [Short proof for the usual board](PROOF.md) · [Verification record](checks/README.md)
 
 The full manuscript gives the general theorem, its applications to finite geometries, and a reduction for covering Steiner triple systems. The short proof uses only the eight lines of the usual board.
 
